@@ -9,19 +9,25 @@ import SwiftUI
 
 struct ContentView: View {
     var windowGeometry: WindowGeometry
-    
+
     var body: some View {
         Canvas { context, size in
             for (i, bounds) in windowGeometry.bounds.enumerated() {
-                for box in bounds.visibleRegions {
-                    context.stroke(
-                        Rectangle().path(in: box),
-                        with: .color(.red),
-                        lineWidth: 2)
-                }
+                context.stroke(
+                    Path(bounds.visibleRegions.outline),
+                    with: .color(.red),
+                    lineWidth: 2)
                 context.draw(Text("\(i)"), at: bounds.bounds.origin)
             }
-            
+
+        }
+    }
+}
+
+extension [CGRect] {
+    var outline: CGPath {
+        reduce(CGMutablePath() as CGPath) { outline, rect in
+            outline.union(CGPath(rect: rect, transform: nil))
         }
     }
 }
