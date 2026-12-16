@@ -29,6 +29,8 @@ import Observation
         let windowID: CGWindowID
         /// The bounds of the window in screen-space coordinates
         let bounds: CGRect
+        /// The part of the window which is currently visible.
+        let visibleRegion: CGRect
     }
     
     private func startPolling() {
@@ -55,7 +57,7 @@ import Observation
             bounds = []; return
         }
 
-        let update: [WindowBounds] = rawList.compactMap { info in
+        var update: [WindowBounds] = rawList.compactMap { info in
             let layer = info[kCGWindowLayer as String] as? Int ?? -1
             guard layer == 0 else { return nil } // Normal app windows
 
@@ -70,7 +72,21 @@ import Observation
             let windowID = info[kCGWindowNumber as String] as? CGWindowID ?? 0
             return WindowBounds(windowID: windowID, bounds: rect)
         }
+        bounds = computeVisibleRegions(update)
         bounds = update
+    }
+    
+    /// Remove windows that are hidden behind other windows.
+    private func computeVisibleRegions(_ bounds: [WindowBounds]) -> [WindowBounds] {
+        var bounds = bounds
+        
+        // The first window in the array is always the top one, so we filter anything occluded.
+        for bound in bounds {
+            
+        }
+        
+        
+        return bounds
     }
 }
 
