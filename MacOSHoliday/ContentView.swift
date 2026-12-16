@@ -7,22 +7,26 @@
 
 import SwiftUI
 
+let debugOutlines = true
+
 struct ContentView: View {
     var windowGeometry: WindowGeometry
 
     var body: some View {
         Canvas { context, size in
-            for (i, bounds) in windowGeometry.bounds.enumerated() {
-                context.stroke(
-                    Path(bounds.visibleRegions.outline),
-                    with: .color(.red),
-                    lineWidth: 2)
-                context.draw(Text("\(i)"), at: bounds.bounds.origin)
+            if debugOutlines {
+                for (i, bounds) in windowGeometry.bounds.enumerated() {
+                    context.stroke(
+                        Path(bounds.visibleRegions.outline),
+                        with: .color(.red),
+                        lineWidth: 2)
+                    context.draw(Text("\(i)"), at: bounds.bounds.origin)
+                }
             }
-
         }
     }
 }
+
 
 extension [CGRect] {
     var outline: CGPath {
