@@ -8,14 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    var windowGeometry: WindowGeometry
+    
     var body: some View {
         Canvas { context, size in
-            context.stroke(
-                Path(ellipseIn: CGRect(origin: .zero, size: size)),
-                with: .color(.green),
-                lineWidth: 4)
+            for bounds in windowGeometry.bounds {
+                context.stroke(
+                    Rectangle().path(in: bounds.bounds),
+                    with: .color(.red),
+                    lineWidth: 2)
+            }
+            
         }
-        .border(Color.blue)
-        .backgroundStyle(.yellow.opacity(0.1))
     }
 }

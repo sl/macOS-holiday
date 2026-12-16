@@ -10,8 +10,11 @@ import SwiftUI
 @main
 struct MacOSHolidayApp: App {
     init() {
+        let ownProcess = ProcessInfo.processInfo.processIdentifier
+        let windowGeometry = WindowGeometry(pollingFrequency: 120, excludedPIDs: [ownProcess])
+        
         let window = NSWindow()
-        let view = ContentView()
+        let view = ContentView(windowGeometry: windowGeometry)
         let hostingController = NSHostingController(rootView: view)
         window.contentView = hostingController.view
         window.styleMask = [.borderless]
