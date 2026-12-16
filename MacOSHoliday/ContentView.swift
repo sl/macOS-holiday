@@ -13,10 +13,12 @@ struct ContentView: View {
     var body: some View {
         Canvas { context, size in
             for (i, bounds) in windowGeometry.bounds.enumerated() {
-                context.stroke(
-                    Rectangle().path(in: bounds.bounds),
-                    with: .color(.red),
-                    lineWidth: 2)
+                for box in bounds.visibleRegions {
+                    context.stroke(
+                        Rectangle().path(in: box),
+                        with: .color(.red),
+                        lineWidth: 2)
+                }
                 context.draw(Text("\(i)"), at: bounds.bounds.origin)
             }
             
