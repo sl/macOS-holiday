@@ -15,12 +15,11 @@ struct ContentView: View {
     var body: some View {
         Canvas { context, size in
             if debugOutlines {
-                for (i, bounds) in windowGeometry.bounds.enumerated() {
+                for bounds in windowGeometry.bounds {
                     context.stroke(
                         Path(bounds.visibleRegions.outline),
                         with: .color(.red),
                         lineWidth: 2)
-                    context.draw(Text("\(i)"), at: bounds.bounds.origin)
                 }
             }
         }
