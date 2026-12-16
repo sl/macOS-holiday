@@ -9,14 +9,13 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Text("🎄")
-                .font(.system(size: 300))
+        Canvas { context, size in
+            context.stroke(
+                Path(ellipseIn: CGRect(origin: .zero, size: size)),
+                with: .color(.green),
+                lineWidth: 4)
         }
-        .padding()
+        .border(Color.blue)
+        .backgroundStyle(.yellow.opacity(0.1))
     }
-}
-
-#Preview {
-    ContentView()
 }
